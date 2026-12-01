@@ -26,7 +26,7 @@ public class PayoutsTest
 			bonusTotal += p.combat(t).bonus;
 		}
 		assertEquals(165_480_000L, bonusTotal);
-		assertEquals(1_027_044_600L, p.clogTotal()); // tools/scale_clog.py: pets 5m (Beef 1m), 3rd age 10m, gilded 5m, the rest scaled to fit a billion, plus the 131 hand-priced November items
+		assertEquals(1_027_377_000L, p.clogTotal()); // tools/scale_clog.py: pets 5m (Beef 1m), 3rd age 10m, gilded 5m, the rest scaled to fit a billion, plus the 131 hand-priced November items
 		assertNotNull(p.diary("easy"));
 		assertNotNull(p.diary("elite"));
 		assertNotNull(p.combat("easy"));
@@ -91,6 +91,20 @@ public class PayoutsTest
 	public void theGraveyardPaysSevenHundredEightyThousand()
 	{
 		assertEquals(780_000, p.quest("The Graveyard"));
+	}
+
+	@Test
+	public void itemsWithSeveralSlotsUnderOneNamePayEachSlot()
+	{
+		assertEquals(5_000, p.clogItem("Ancient page"));
+		assertEquals(26, p.clogCopies("Ancient page"));
+		assertEquals(1_400, p.clogItem("Medallion fragment"));
+		assertEquals(8, p.clogCopies("Medallion fragment"));
+		assertEquals(1, p.clogCopies("Abyssal whip"));
+		assertEquals(20_000, p.clogItem("Sunken treasure"));
+		assertEquals(52_000, p.clogItem("Fremennik graceful ornament kit"));
+		assertEquals(64_000, p.clogItem("Fremennik sail fabric"));
+		assertEquals(64_000, p.clogItem("Ghostly sail fabric"));
 	}
 
 	@Test

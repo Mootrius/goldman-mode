@@ -48,6 +48,8 @@ final class Payouts
 	/** quest names, longest first, so "Dragon Slayer II" is found before "Dragon Slayer I" */
 	private final List<String> questNames = new ArrayList<>();
 	private final Map<String, Long> clog = new HashMap<>();
+	/** collection log items the game has several different copies of under one name (eight "Medallion fragment"s): how many */
+	private final Map<String, Integer> clogCopies = new HashMap<>();
 	private final Map<String, Tier> diaries = new HashMap<>();
 	private final Map<String, Tier> combat = new HashMap<>();
 
@@ -85,6 +87,13 @@ final class Payouts
 		for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("clog").entrySet())
 		{
 			p.clog.put(normalise(e.getKey()), e.getValue().getAsLong());
+		}
+		if (root.has("copies"))
+		{
+			for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("copies").entrySet())
+			{
+				p.clogCopies.put(normalise(e.getKey()), e.getValue().getAsInt());
+			}
 		}
 		readTiers(root.getAsJsonObject("diaries"), p.diaries, DIARY_MULTIPLIER);
 		readTiers(root.getAsJsonObject("combat"), p.combat, 1);
@@ -131,7 +140,13 @@ final class Payouts
 
 	long clogTotal()
 	{
-		return clog.values().stream().mapToLong(Long::longValue).sum();
+		return clog.entrySet().stream().mapToLong(e -> e.getValue() * clogCopies(e.getKey())).sum();
+	}
+
+	/** how many different collection log slots share this item name (1 for nearly everything) */
+	int clogCopies(String name)
+	{
+		return clogCopies.getOrDefault(normalise(name), 1);
 	}
 
 	/**

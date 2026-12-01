@@ -388,7 +388,10 @@ public class GoldmanAchievements
 				log.info("Collection log item not in the payout list: {}", item);
 				return;
 			}
-			announceIf(state.award("c:" + Payouts.normalise(item), state.scaled(GoldmanState.Payout.COLLECTION_LOG, gp)), "the collection log item: " + item);
+			String key = "c:" + Payouts.normalise(item);
+			long scaled = state.scaled(GoldmanState.Payout.COLLECTION_LOG, gp);
+			int copies = payouts.clogCopies(item);
+			announceIf(copies > 1 ? state.awardCopy(key, copies, scaled) : state.award(key, scaled), "the collection log item: " + item);
 		}
 	}
 

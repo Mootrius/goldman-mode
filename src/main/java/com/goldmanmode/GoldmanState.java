@@ -303,6 +303,22 @@ public class GoldmanState
 		return gp;
 	}
 
+	/**
+	 * Like {@link #award}, for something the game has {@code copies} different slots of under one name: pays the next slot
+	 * that hasn't been paid yet, and nothing once they all have.
+	 */
+	public synchronized long awardCopy(String key, int copies, long gp)
+	{
+		for (int i = 1; i <= copies; i++)
+		{
+			if (!claimed.contains(key + "#" + i))
+			{
+				return award(key + "#" + i, gp);
+			}
+		}
+		return 0;
+	}
+
 	public synchronized boolean isClaimed(String key)
 	{
 		return claimed.contains(key);
