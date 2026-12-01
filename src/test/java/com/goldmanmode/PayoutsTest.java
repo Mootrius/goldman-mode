@@ -100,6 +100,8 @@ public class PayoutsTest
 		assertEquals(26, p.clogCopies("Ancient page"));
 		assertEquals(1_400, p.clogItem("Medallion fragment"));
 		assertEquals(8, p.clogCopies("Medallion fragment"));
+		assertEquals(35_200, p.clogItem("Mysterious page"));
+		assertEquals(5, p.clogCopies("Mysterious page"));
 		assertEquals(1, p.clogCopies("Abyssal whip"));
 		assertEquals(20_000, p.clogItem("Sunken treasure"));
 		assertEquals(52_000, p.clogItem("Fremennik graceful ornament kit"));
